@@ -51,7 +51,13 @@ async function run() {
     });
 
     app.get("/health-post", async (req, res) => {
-      const result = await healthData.find().toArray();
+      const { email } = req.query;
+      const query = {};
+      if (email) {
+        query.email = email;
+      }
+      console.log(query);
+      const result = await healthData.find(query).toArray();
       res.send(result);
     });
 
@@ -61,6 +67,14 @@ async function run() {
       const result = await healthData.findOne(query);
       res.send(result);
     });
+
+    // app.get("/health-post", async (req, res) => {
+    //   const email = req.query;
+    //   console.log(email);
+    //   const query = { email: email };
+    //   const result = await healthData.find(query).toArray();
+    //   res.send(result);
+    // });
 
     await client.db("admin").command({ ping: 1 });
     console.log(
